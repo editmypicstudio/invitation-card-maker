@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free Resume and Invitation Card Maker. Create resumes, wedding invitations, birthday cards and festival greetings.">
+<title>DreamCraft Studio | Resume & Invitation Maker</title>
+<style>
+:root{--ink:#24213a;--muted:#77738b;--purple:#6d4aff;--pink:#ff6fae;--bg:#faf8ff;--line:#eee9fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif}
+header{background:linear-gradient(120deg,#39218b,#7448e8 58%,#ed78b5);color:white;padding:28px 16px 24px;text-align:center}
+.brand{font-size:13px;letter-spacing:2px;text-transform:uppercase;opacity:.9;font-weight:700}
+header h1{font-size:clamp(27px,5vw,43px);margin:10px 0 8px}header p{margin:0 auto;max-width:620px;line-height:1.5;opacity:.94}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:16px 12px;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 4px 16px #34216b0c}
+.tab{border:0;border-radius:999px;padding:11px 18px;background:#f1edff;color:#4d399b;font-weight:700;cursor:pointer}.tab.active{background:var(--purple);color:#fff}
+.wrap{max-width:1100px;margin:24px auto;padding:0 15px}.intro{text-align:center;margin:12px auto 24px}.intro h2{margin:0 0 7px;font-size:25px}.intro p{margin:0;color:var(--muted)}
+.panel{display:none}.panel.active{display:block}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);gap:18px;align-items:start}
+.box{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 26px #39218b0b}
+.box h3{margin:0 0 14px;font-size:19px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px;color:#514b68}
+input,textarea,select{width:100%;border:1px solid #ded8ef;border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff}
+textarea{min-height:74px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:0;border-radius:11px;padding:12px 16px;background:linear-gradient(110deg,var(--purple),#9b5ce8);color:white;font-weight:700;cursor:pointer;margin-top:14px}
+.btn.secondary{background:#f1edff;color:#5438ad}.btn.full{width:100%}
+.preview{background:#f4f0ff;border-radius:14px;padding:14px;min-height:300px;overflow:auto}
+.resume{background:white;color:#25233a;max-width:520px;min-height:480px;margin:auto;padding:28px;box-shadow:0 5px 20px #24104a15}
+.resume h2{margin:0;color:#5534b5;font-size:27px}.resume .role{color:#888;margin:5px 0 16px}.resume h4{color:#6746c8;border-bottom:1px solid #e8e1fa;padding-bottom:5px;margin:18px 0 7px}.resume p{font-size:13px;line-height:1.5;margin:4px 0;white-space:pre-wrap}
+.template-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.template{border:2px solid transparent;border-radius:13px;padding:12px;text-align:center;background:#f8f5ff;cursor:pointer;font-size:13px;font-weight:700}
+.template.selected{border-color:var(--purple);background:#f0eaff}
+.swatch{height:56px;border-radius:9px;margin-bottom:8px}
+.card-preview{min-height:370px;display:flex;align-items:center;justify-content:center;padding:14px;background:#f4f0ff;border-radius:14px}
+.invite{width:min(100%,390px);min-height:340px;padding:28px 22px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;border:7px double #d8b56b;background:#fffaf0;color:#6b452c;box-shadow:0 8px 22px #3a245018}
+.invite .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase}.invite h2{font-family:Georgia,serif;font-size:30px;margin:12px 0}.invite .names{font-family:Georgia,serif;font-size:27px;color:#a35c76;margin:8px 0}.invite p{white-space:pre-line;line-height:1.5;margin:7px 0;font-size:14px}
+.invite.birthday{border:7px solid #f7c8dd;border-radius:22px;background:linear-gradient(145deg,#fff5fa,#f7efff);color:#663b72}
+.invite.birthday .names{color:#d44d91;font-family:Arial,sans-serif;font-weight:800}
+.invite.festival{border:7px double #e8a33b;background:linear-gradient(145deg,#fff8df,#fff0e7);color:#85451e}
+footer{text-align:center;color:var(--muted);padding:28px 12px;font-size:13px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.template-grid{grid-template-columns:repeat(3,1fr)}.box{padding:15px}}
+@media(max-width:390px){.row2{grid-template-columns:1fr}.template-grid{grid-template-columns:1fr 1fr}}
+@media print{body{background:white}.no-print,header,nav,.intro,.box.formbox,footer{display:none!important}.wrap{margin:0;padding:0}.panel{display:none!important}.panel.printing{display:block!important}.layout{display:block}.preview,.card-preview{background:white;padding:0}.resume,.invite{box-shadow:none;margin:0 auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">✦ DreamCraft Studio ✦</div>
+  <h1>Make Something Beautiful</h1>
+  <p>Professional resumes aur khoobsurat invitation cards — apne style mein, bilkul free.</p>
+</header>
+<nav class="no-print">
+  <button class="tab active" data-tab="resume">📄 Resume Maker</button>
+  <button class="tab" data-tab="invite">💌 Invitation Maker</button>
+</nav>
+<main class="wrap">
+  <section class="intro no-print"><h2>Welcome to DreamCraft</h2><p>Details bharo, live preview dekho aur print ya PDF mein save karo.</p></section>
+
+  <section id="resume" class="panel active">
+    <div class="layout">
+      <div class="box formbox no-print">
+        <h3>📄 Apna Resume Banao</h3>
+        <label>Full name</label><input id="rname" placeholder="e.g. Priya Sharma">
+        <label>Job title / Career goal</label><input id="rrole" placeholder="e.g. Student / Graphic Designer">
+        <div class="row2"><div><label>Email</label><input id="remail" placeholder="you@example.com"></div><div><label>Phone</label><input id="rphone" placeholder="Phone number"></div></div>
+        <label>City</label><input id="rcity" placeholder="Your city">
+        <label>About me</label><textarea id="rabout" placeholder="2-3 lines about yourself"></textarea>
+        <label>Education</label><textarea id="redu" placeholder="School/College, qualification, year"></textarea>
+        <label>Skills</label><textarea id="rskills" placeholder="Communication, MS Office, teamwork..."></textarea>
+        <label>Experience / Projects</label><textarea id="rexp" placeholder="Your experience, projects or activities"></textarea>
+        <button class="btn full" onclick="updateResume()">Update Preview</button>
+        <button class="btn secondary full" onclick="window.print()">Print / Save as PDF</button>
+        <p class="smallnote">Tip: PDF ke liye Print par tap karke “Save as PDF” chunein.</p>
+      </div>
+      <div class="box">
+        <h3 class="no-print">Live Resume Preview</h3>
+        <div class="preview"><article class="resume" id="resumePreview">
+          <h2 id="pname">Your Name</h2><div class="role" id="prole">Your Career Goal</div>
+          <p id="pcontact">Email • Phone • City</p>
+          <h4>PROFILE</h4><p id="pabout">Your short introduction will appear here.</p>
+          <h4>EDUCATION</h4><p id="pedu">Your education details</p>
+          <h4>SKILLS</h4><p id="pskills">Your skills</p>
+          <h4>EXPERIENCE & PROJECTS</h4><p id="pexp">Your experience or projects</p>
+        </article></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="invite" class="panel">
+    <div class="layout">
+      <div class="box formbox no-print">
+        <h3>💌 Invitation Card Maker</h3>
+        <label>Choose card style</label>
+        <div class="template-grid">
+          <button class="template selected" data-style="wedding"><div class="swatch" style="background:linear-gradient(135deg,#fff4d8,#e9c58a)"></div>Wedding</button>
+          <button class="template" data-style="birthday"><div class="swatch" style="background:linear-gradient(135deg,#ffe1ef,#e9d9ff)"></div>Birthday</button>
+          <button class="template" data-style="festival"><div class="swatch" style="background:linear-gradient(135deg,#fff1bd,#ffc17c)"></div>Festival</button>
+        </div>
+        <label>Small heading</label><input id="iheading" value="Together with our families">
+        <label>Names / Main title</label><input id="inames" value="Aarav & Anaya">
+        <label>Event details</label><textarea id="idetails">Request the pleasure of your company
+as we celebrate our special day.</textarea>
+        <div class="row2"><div><label>Date</label><input id="idate" placeholder="12 February 2027"></div><div><label>Time</label><input id="itime" placeholder="6:00 PM"></div></div>
+        <label>Venue</label><input id="ivenue" placeholder="Venue name, city">
+        <button class="btn full" onclick="updateInvite()">Update Card</button>
+        <button class="btn secondary full" onclick="downloadCard()">Download Card (PNG)</button>
+        <button class="btn secondary full" onclick="window.print()">Print / Save as PDF</button>
+        <p class="smallnote">Card ko PNG image ya PDF ke roop mein save kar sakte hain.</p>
+      </div>
+      <div class="box">
+        <h3 class="no-print">Your Invitation Preview</h3>
+        <div class="card-preview"><article class="invite" id="inviteCard">
+          <div class="eyebrow" id="ipheading">Together with our families</div>
+          <h2 id="iptitle">You are invited</h2>
+          <div class="names" id="ipnames">Aarav & Anaya</div>
+          <p id="ipdetails">Request the pleasure of your company as we celebrate our special day.</p>
+          <p><strong id="ipdate">Date</strong><br><span id="iptime">Time</span></p>
+          <p id="ipvenue">Venue</p>
+          <div style="font-size:20px;margin-top:8px">✦ ❀ ✦</div>
+        </article></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>DreamCraft Studio • Free creative tools • Your information stays in your browser</footer>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.tab));
+}));
+function val(id,fallback){return $(id).value.trim()||fallback}
+function updateResume(){
+ $('pname').textContent=val('rname','Your Name');$('prole').textContent=val('rrole','Your Career Goal');
+ $('pcontact').textContent=[val('remail','Email'),val('rphone','Phone'),val('rcity','City')].join(' • ');
+ $('pabout').textContent=val('rabout','Your short introduction will appear here.');
+ $('pedu').textContent=val('redu','Your education details');$('pskills').textContent=val('rskills','Your skills');$('pexp').textContent=val('rexp','Your experience or projects');
+}
+let cardStyle='wedding';
+document.querySelectorAll('.template').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.template').forEach(b=>b.classList.toggle('selected',b===btn));
+ cardStyle=btn.dataset.style; $('inviteCard').className='invite '+cardStyle;
+ const defaults={wedding:['Together with our families','Aarav & Anaya','Request the pleasure of your company\\nas we celebrate our special day.'],birthday:['You are invited to celebrate','Happy Birthday!','Join us for a day full of fun, smiles and memories!'],festival:['Warm wishes','Happy Festival!','May your day be filled with joy, peace and happiness.']};
+ $('iheading').value=defaults[cardStyle][0];$('inames').value=defaults[cardStyle][1];$('idetails').value=defaults[cardStyle][2].replace(/\\n/g,'\n');updateInvite();
+}));
+function updateInvite(){
+ $('ipheading').textContent=val('iheading','You are invited');$('ipnames').textContent=val('inames','Your special title');
+ $('ipdetails').textContent=val('idetails','Join us for a special celebration.');
+ $('ipdate').textContent=val('idate','Date to be announced');$('iptime').textContent=val('itime','Time to be announced');$('ipvenue').textContent=val('ivenue','Venue to be announced');
+ $('inviteCard').className='invite '+cardStyle;$('iptitle').textContent=cardStyle==='wedding'?'You are invited':cardStyle==='birthday'?'Let’s Celebrate!':'Celebrate Together';
+}
+async function downloadCard(){
+ updateInvite();
+ if(!window.html2canvas){alert('PNG download ke liye internet connection chahiye. Aap Print / Save as PDF bhi use kar sakte hain.');return}
+ try{const canvas=await html2canvas($('inviteCard'),{scale:2,backgroundColor:null});const a=document.createElement('a');a.download='my-invitation.png';a.href=canvas.toDataURL('image/png');a.click()}catch(e){alert('Download nahi ho paya. Print / Save as PDF try karein.')}
+}
+updateResume();updateInvite();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</body></html>
